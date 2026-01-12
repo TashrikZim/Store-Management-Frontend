@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import axios from "axios";
 import { z } from "zod";
 
-// 1. Define Zod Schema
+
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email"),
   password: z.string().min(1, "Password is required"),
@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<any>({});
   const [apiError, setApiError] = useState("");
-  const [loading, setLoading] = useState(false); // Added loading state
+  const [loading, setLoading] = useState(false); 
 
   const handleChange = (e: any) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,10 +25,10 @@ export default function LoginPage() {
 
   const handleLogin = async (e: any) => {
     e.preventDefault();
-    setLoading(true); // Disable button while processing
+    setLoading(true); 
     setApiError("");
 
-    // 2. Validate
+
     const result = loginSchema.safeParse(formData);
     
     if (!result.success) {
@@ -37,16 +37,15 @@ export default function LoginPage() {
       return;
     }
 
-    // 3. API Call
+    
     try {
-      console.log("Attempting login with:", formData.email); // Debug Log 1
+      console.log("Attempting login with:", formData.email); 
 
       const res = await axios.post('http://localhost:3000/auth/login', formData);
       
-      console.log("Backend Response:", res.data); // Debug Log 2 (CHECK THIS IN CONSOLE)
+      console.log("Backend Response:", res.data); 
 
-      // CRITICAL CHECK: Ensure the token key matches your backend
-      // If your backend sends 'token' instead of 'access_token', change it below:
+    
       const token = res.data.access_token || res.data.token; 
 
       if (!token) {
@@ -55,14 +54,14 @@ export default function LoginPage() {
 
       localStorage.setItem('token', token);
       
-      // Force router refresh to update auth state, then push
+    
       router.refresh(); 
       router.push('/dashboard');
 
     } catch (err: any) {
-      console.error("Login Failed Details:", err); // Debug Log 3
+      console.error("Login Failed Details:", err); 
       
-      // Show specific error if available, otherwise generic
+     
       const message = err.response?.data?.message || "Login failed. Check console for details.";
       setApiError(message);
     } finally {

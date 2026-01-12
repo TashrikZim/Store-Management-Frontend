@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import axios from "axios";
 import { z } from "zod";
 
-// --- 1. Constants & Schema ---
+
 const GENDERS = ["Male", "Female"] as const;
 
 const registerSchema = z.object({
@@ -13,7 +13,7 @@ const registerSchema = z.object({
   password: z.string().min(6, "Password must be at least 6 characters"),
   mobile: z.string().regex(/^\d{11}$/, "Mobile number must be 11 digits"),
   
-  // FIX: Simplest possible Enum. No second argument = No Overload Error.
+  
   gender: z.enum(GENDERS), 
   
   city: z.string().min(3, "City name must be at least 3 characters"),
@@ -31,7 +31,7 @@ export default function RegisterPage() {
     email: "",
     password: "",
     mobile: "",
-    gender: "", // Starts empty
+    gender: "", 
     city: ""
   });
 
@@ -39,7 +39,7 @@ export default function RegisterPage() {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
     
-    // Clear error for this field when user types/selects
+   
     if (errors[name]) {
       setErrors({ ...errors, [name]: [] });
     }
@@ -51,7 +51,7 @@ export default function RegisterPage() {
     setLoading(true);
     setServerError("");
 
-    // --- 2. Validate ---
+    
     const result = registerSchema.safeParse(formData);
 
     if (!result.success) {
@@ -60,23 +60,23 @@ export default function RegisterPage() {
       return;
     }
 
-    // --- 3. API Logic ---
+   
     try {
-      // A. Register
+      
       await axios.post('http://localhost:3000/auth/register', {
         name: formData.name,
         email: formData.email,
         password: formData.password
       });
 
-      // B. Login
+      // Login
       const loginRes = await axios.post('http://localhost:3000/auth/login', {
         email: formData.email,
         password: formData.password
       });
       const token = loginRes.data.access_token;
 
-      // C. Profile Setup
+      //  Profile Setup
       await axios.post('http://localhost:3000/admin/profile', {
         fullName: formData.name,
         mobile: formData.mobile,
@@ -163,7 +163,7 @@ export default function RegisterPage() {
             {errors.mobile && <p className="text-red-500 text-xs mt-1">{errors.mobile[0]}</p>}
           </div>
 
-          {/* Gender (RADIO BUTTONS) */}
+          {/* Gender  */}
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600 mb-2">Gender</label>
             <div className="flex gap-4">

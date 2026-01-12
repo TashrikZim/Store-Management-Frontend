@@ -4,8 +4,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       
-      {/* --- Hero Section (The Main Attraction) --- */}
-      {/* Used a dark blue/slate theme that looks professional for tech */}
+
       <section className="flex flex-col items-center justify-center py-24 bg-slate-900 text-white text-center px-4">
         <h1 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
           Welcome to <span className="text-blue-500">PC Store</span>
@@ -15,7 +14,7 @@ export default function Home() {
           Experience the future of technology with us.
         </p>
         
-        {/* Buttons - These navigate to your Auth pages */}
+       
         <div className="flex flex-col sm:flex-row gap-4">
           <Link 
             href="/login" 
@@ -32,8 +31,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- Features Section (Generic Store Info) --- */}
-      {/* This works for everyone in the group because it's just static info */}
+   
       <section className="py-20 px-6 max-w-7xl mx-auto w-full">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-slate-800">

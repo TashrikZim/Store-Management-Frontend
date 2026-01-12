@@ -18,10 +18,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        {/* Navbar sits here at the top, ONCE */}
+        {/* Navbar sits here  */}
         <Navbar /> 
         
-        {/* Children is where page.tsx content loads */}
+        {/* Children */}
         <main>
           {children}
         </main>

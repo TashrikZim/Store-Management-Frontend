@@ -3,10 +3,10 @@ import React, { useEffect, useState, use } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 
-// Type definition update: params is now a Promise in Next.js 15
+
 export default function UserDetails({ params }: { params: Promise<{ id: string }> }) {
   
-  // FIX: Unwrap the params Promise using React.use()
+
   const { id } = use(params);
 
   const router = useRouter();
@@ -23,7 +23,7 @@ export default function UserDetails({ params }: { params: Promise<{ id: string }
             return;
         }
 
-        // Use the unwrapped 'id' here
+ 
         const res = await axios.get(`http://localhost:3000/admin/profile/${id}`, {
             headers: { Authorization: `Bearer ${token}` }
         });

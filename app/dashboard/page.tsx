@@ -7,12 +7,11 @@ import Link from "next/link";
 export default function Dashboard() {
   const router = useRouter();
   
-  // State variables
+
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState({ title: "", description: "" });
 
-  // --- Fetch 4: Get Profile ---
   useEffect(() => {
     const token = localStorage.getItem('token');
     
@@ -21,7 +20,7 @@ export default function Dashboard() {
        return;
     }
     
-    // API Call to get dashboard data
+    
     axios.get('http://localhost:3000/admin/dashboard', {
         headers: { Authorization: `Bearer ${token}` }
     })
@@ -46,7 +45,7 @@ export default function Dashboard() {
     });
   }, [router]);
 
-  // --- Fetch 5: Send Notice ---
+ 
   const sendNotice = async (e: any) => {
     e.preventDefault();
     const token = localStorage.getItem('token');
@@ -63,18 +62,18 @@ export default function Dashboard() {
     }
   };
   
-  // --- Logout Function ---
+ 
   const handleLogout = () => {
     localStorage.removeItem('token');
     router.push('/login');
   };
 
-  // --- UI Render Logic ---
+ 
   if (loading) {
       return <div className="p-10 text-center text-xl font-semibold text-blue-600">Loading Dashboard Data...</div>;
   }
 
-  // If loading finished but we have no profile (API Error)
+
   if (!profile) {
       return (
           <div className="p-10 text-center text-red-500">
@@ -104,11 +103,11 @@ export default function Dashboard() {
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         
-        {/* Card 1: Profile Info */}
+       
         <div className="bg-white p-6 rounded-lg shadow border-l-4 border-blue-500">
           <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold text-gray-700">My Profile</h2>
-              {/* --- NEW: Edit Profile Button --- */}
+              
               <Link href="/dashboard/edit-profile" className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded hover:bg-blue-200">
                   Edit Details
               </Link>
@@ -123,14 +122,14 @@ export default function Dashboard() {
           </div>
           
           <div className="mt-6 border-t pt-4">
-             {/* Updated ID to 12 (Hermione) so it works */}
+           
              <Link href="/dashboard/users/12" className="text-blue-500 hover:underline">
                 Test Dynamic Route (View User 12)
              </Link>
           </div>
         </div>
 
-        {/* Card 2: Mailer Form */}
+       
         <div className="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
           <h2 className="text-xl font-semibold mb-4 text-gray-700">Send Notice (Mailer)</h2>
           <form onSubmit={sendNotice} className="flex flex-col gap-3">

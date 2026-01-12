@@ -6,10 +6,8 @@ import { useRouter } from 'next/navigation';
 export default function EditProfile() {
   const router = useRouter();
   
-  // State to store the ID (needed for the update URL)
   const [userId, setUserId] = useState<number | null>(null);
 
-  // State to store form data
   const [formData, setFormData] = useState({
     fullName: '',
     city: '',
@@ -20,7 +18,6 @@ export default function EditProfile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // 1. Fetch Current Data (Read)
   useEffect(() => {
     const fetchData = async () => {
       const token = localStorage.getItem('token');
@@ -29,17 +26,17 @@ export default function EditProfile() {
           return;
       }
       try {
-        // Fetch data from Dashboard to get the current values AND the ID
+
         const res = await axios.get('http://localhost:3000/admin/dashboard', {
             headers: { Authorization: `Bearer ${token}` }
         });
 
-        // Save the ID for later use in the Update function
+ 
         if (res.data.id) {
             setUserId(res.data.id);
         }
 
-        // Pre-fill the form
+ 
         setFormData({
             fullName: res.data.fullName || '',
             city: res.data.city || '',
@@ -56,12 +53,12 @@ export default function EditProfile() {
     fetchData();
   }, [router]);
 
-  // 2. Handle Update (Update)
+
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    // --- VALIDATION (Required for Marks) ---
+  
     if (formData.mobile.length < 11) {
         setError("Validation Error: Mobile number must be at least 11 digits.");
         return;
@@ -75,13 +72,13 @@ export default function EditProfile() {
     try {
       const token = localStorage.getItem('token');
       
-      // Send PUT request to specific ID
+     
       await axios.put(`http://localhost:3000/admin/profile/${userId}`, formData, {
           headers: { Authorization: `Bearer ${token}` }
       });
       
       alert("Profile Updated Successfully!");
-      router.push('/dashboard'); // Go back to dashboard to see changes
+      router.push('/dashboard'); 
       
     } catch (err) {
       console.error(err);
