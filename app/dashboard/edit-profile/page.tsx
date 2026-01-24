@@ -6,8 +6,10 @@ import { useRouter } from 'next/navigation';
 export default function EditProfile() {
   const router = useRouter();
   
+  // State to store the ID (needed for the update URL)
   const [userId, setUserId] = useState<number | null>(null);
 
+  // State to store form data
   const [formData, setFormData] = useState({
     fullName: '',
     city: '',
@@ -18,6 +20,7 @@ export default function EditProfile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // 1. Fetch Current Data (Read)
   useEffect(() => {
     const fetchData = async () => {
       const token = localStorage.getItem('token');
@@ -26,17 +29,17 @@ export default function EditProfile() {
           return;
       }
       try {
-
+        
         const res = await axios.get('http://localhost:3000/admin/dashboard', {
             headers: { Authorization: `Bearer ${token}` }
         });
 
- 
+        
         if (res.data.id) {
             setUserId(res.data.id);
         }
 
- 
+       
         setFormData({
             fullName: res.data.fullName || '',
             city: res.data.city || '',
@@ -53,12 +56,12 @@ export default function EditProfile() {
     fetchData();
   }, [router]);
 
-
+  
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-  
+    
     if (formData.mobile.length < 11) {
         setError("Validation Error: Mobile number must be at least 11 digits.");
         return;
@@ -72,7 +75,7 @@ export default function EditProfile() {
     try {
       const token = localStorage.getItem('token');
       
-     
+      
       await axios.put(`http://localhost:3000/admin/profile/${userId}`, formData, {
           headers: { Authorization: `Bearer ${token}` }
       });

@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 import axios from "axios";
 import { z } from "zod";
 
-
 const GENDERS = ["Male", "Female"] as const;
 
 const registerSchema = z.object({
@@ -12,20 +11,17 @@ const registerSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
   mobile: z.string().regex(/^\d{11}$/, "Mobile number must be 11 digits"),
-  
-  
   gender: z.enum(GENDERS), 
-  
   city: z.string().min(3, "City name must be at least 3 characters"),
 });
 
 export default function RegisterPage() {
   const router = useRouter();
+  
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [serverError, setServerError] = useState("");
 
-  // Form State
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,11 +34,7 @@ export default function RegisterPage() {
   const handleChange = (e: any) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-    
-   
-    if (errors[name]) {
-      setErrors({ ...errors, [name]: [] });
-    }
+    if (errors[name]) setErrors({ ...errors, [name]: [] });
     setServerError("");
   };
 
@@ -53,30 +45,29 @@ export default function RegisterPage() {
 
     
     const result = registerSchema.safeParse(formData);
-
     if (!result.success) {
       setErrors(result.error.flatten().fieldErrors);
       setLoading(false);
       return;
     }
 
-   
+    
     try {
-      
+     
       await axios.post('http://localhost:3000/auth/register', {
         name: formData.name,
         email: formData.email,
         password: formData.password
       });
 
-      // Login
+      
       const loginRes = await axios.post('http://localhost:3000/auth/login', {
         email: formData.email,
         password: formData.password
       });
       const token = loginRes.data.access_token;
 
-      //  Profile Setup
+      
       await axios.post('http://localhost:3000/admin/profile', {
         fullName: formData.name,
         mobile: formData.mobile,
@@ -86,14 +77,13 @@ export default function RegisterPage() {
         headers: { Authorization: `Bearer ${token}` }
       });
 
+      
       localStorage.removeItem('token'); 
-      alert("Registration Successful! Please Login.");
       router.push('/login');
 
     } catch (error: any) {
       console.error("Error:", error);
       setServerError(error.response?.data?.message || "Registration Failed.");
-    } finally {
       setLoading(false);
     }
   };
@@ -111,19 +101,19 @@ export default function RegisterPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           
-          {/* Name */}
+         
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600">Full Name</label>
             <input 
               name="name" 
               placeholder="Full Name" 
               onChange={handleChange} 
-              className={`border p-2 rounded w-full outline-none focus:ring-2 ${errors.name ? 'border-red-500' : 'focus:ring-blue-500'}`}
+              className={`border p-2 rounded w-full outline-none focus:ring-2 text-gray-900 ${errors.name ? 'border-red-500' : 'focus:ring-blue-500'}`}
             />
             {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name[0]}</p>}
           </div>
 
-          {/* Email */}
+          
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600">Email</label>
             <input 
@@ -131,12 +121,12 @@ export default function RegisterPage() {
               type="email" 
               placeholder="Email" 
               onChange={handleChange} 
-              className={`border p-2 rounded w-full outline-none focus:ring-2 ${errors.email ? 'border-red-500' : 'focus:ring-blue-500'}`}
+              className={`border p-2 rounded w-full outline-none focus:ring-2 text-gray-900 ${errors.email ? 'border-red-500' : 'focus:ring-blue-500'}`}
             />
             {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email[0]}</p>}
           </div>
 
-          {/* Password */}
+          
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600">Password</label>
             <input 
@@ -144,30 +134,30 @@ export default function RegisterPage() {
               type="password" 
               placeholder="******" 
               onChange={handleChange} 
-              className={`border p-2 rounded w-full outline-none focus:ring-2 ${errors.password ? 'border-red-500' : 'focus:ring-blue-500'}`}
+              className={`border p-2 rounded w-full outline-none focus:ring-2 text-gray-900 ${errors.password ? 'border-red-500' : 'focus:ring-blue-500'}`}
             />
             {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password[0]}</p>}
           </div>
           
           <div className="col-span-1 md:col-span-2 border-t my-2"></div> 
 
-          {/* Mobile */}
+          
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600">Mobile</label>
             <input 
               name="mobile" 
               placeholder="017xxxxxxxx" 
               onChange={handleChange} 
-              className={`border p-2 rounded w-full outline-none focus:ring-2 ${errors.mobile ? 'border-red-500' : 'focus:ring-blue-500'}`}
+              className={`border p-2 rounded w-full outline-none focus:ring-2 text-gray-900 ${errors.mobile ? 'border-red-500' : 'focus:ring-blue-500'}`}
             />
             {errors.mobile && <p className="text-red-500 text-xs mt-1">{errors.mobile[0]}</p>}
           </div>
 
-          {/* Gender  */}
+          
           <div className="flex flex-col">
-            <label className="text-sm font-semibold text-gray-600 mb-2">Gender</label>
+            <label className="text-sm font-semibold text-gray-600 mb-2 text-gray-900">Gender</label>
             <div className="flex gap-4">
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer text-gray-900">
                     <input 
                         type="radio" 
                         name="gender" 
@@ -178,7 +168,7 @@ export default function RegisterPage() {
                     <span>Male</span>
                 </label>
                 
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer text-gray-900">
                     <input 
                         type="radio" 
                         name="gender" 
@@ -192,14 +182,14 @@ export default function RegisterPage() {
             {errors.gender && <p className="text-red-500 text-xs mt-1">Please select a gender</p>}
           </div>
 
-          {/* City */}
+          
           <div className="flex flex-col">
             <label className="text-sm font-semibold text-gray-600">City</label>
             <input 
               name="city" 
               placeholder="City" 
               onChange={handleChange} 
-              className={`border p-2 rounded w-full outline-none focus:ring-2 ${errors.city ? 'border-red-500' : 'focus:ring-blue-500'}`}
+              className={`border p-2 rounded w-full outline-none focus:ring-2 text-gray-900 ${errors.city ? 'border-red-500' : 'focus:ring-blue-500'}`}
             />
             {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city[0]}</p>}
           </div>
